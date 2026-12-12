@@ -21,14 +21,14 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Use older Android NDK (27)
+      - name: Replace NDK 29 with NDK 27 (fmt does not compile with 29)
         run: |
-          NDK=$(ls -d /usr/local/lib/android/sdk/ndk/27.* | sort | tail -n1)
-          echo "Using $NDK"
-          echo "ANDROID_NDK_LATEST_HOME=$NDK" >> $GITHUB_ENV
-          echo "ANDROID_NDK_HOME=$NDK" >> $GITHUB_ENV
-          echo "ANDROID_NDK_ROOT=$NDK" >> $GITHUB_ENV
-          echo "ANDROID_NDK=$NDK" >> $GITHUB_ENV
+          D=/usr/local/lib/android/sdk/ndk
+          NDK27=$(ls -d $D/27.* | sort | tail -n1)
+          echo "Using $NDK27"
+          sudo mv $D/29.0.14206865 $D/29.0.14206865.bak || true
+          sudo ln -s $NDK27 $D/29.0.14206865
+          ls -la $D
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
