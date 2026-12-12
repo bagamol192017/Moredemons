@@ -11,6 +11,9 @@ endif()
 
 project(DemonFaces VERSION 1.0.0)
 
+# обход ошибки сборки fmt на новых компиляторах Android
+add_compile_definitions(FMT_USE_CONSTEVAL=0)
+
 file(GLOB SOURCES src/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
