@@ -11,9 +11,6 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - name: Android32
-            os: ubuntu-latest
-            target: Android32
           - name: Android64
             os: ubuntu-latest
             target: Android64
@@ -21,14 +18,6 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Replace NDK 29 with NDK 27 (fmt does not compile with 29)
-        run: |
-          D=/usr/local/lib/android/sdk/ndk
-          NDK27=$(ls -d $D/27.* | sort | tail -n1)
-          echo "Using $NDK27"
-          sudo mv $D/29.0.14206865 $D/29.0.14206865.bak || true
-          sudo ln -s $NDK27 $D/29.0.14206865
-          ls -la $D
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:

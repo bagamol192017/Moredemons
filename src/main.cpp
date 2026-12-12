@@ -106,7 +106,7 @@ static void applyFace(GJGameLevel* level, CCNode* root) {
 // ---------------------------------------------------------------
 //  Окно выбора лица для уровня
 // ---------------------------------------------------------------
-class FacePopup : public Popup<GJGameLevel*, LevelInfoLayer*> {
+class FacePopup : public Popup {
 protected:
     GJGameLevel* m_lvl = nullptr;
     LevelInfoLayer* m_layer = nullptr;
@@ -115,7 +115,8 @@ protected:
     CCLabelBMFont* m_nameLbl = nullptr;
     CCLabelBMFont* m_tierLbl = nullptr;
 
-    bool setup(GJGameLevel* level, LevelInfoLayer* layer) override {
+    bool init(GJGameLevel* level, LevelInfoLayer* layer) {
+        if (!Popup::init(300.f, 240.f)) return false;
         m_lvl = level;
         m_layer = layer;
         this->setTitle("Demon Face");
@@ -195,7 +196,7 @@ protected:
 public:
     static FacePopup* create(GJGameLevel* level, LevelInfoLayer* layer) {
         auto ret = new FacePopup();
-        if (ret->initAnchored(300.f, 240.f, level, layer)) {
+        if (ret->init(level, layer)) {
             ret->autorelease();
             return ret;
         }
