@@ -111,12 +111,14 @@ static void applyFace(GJGameLevel* level, CCNode* root) {
     spr->setTextureRect({0, 0, size.width, size.height});
     float s = size.width > 0.f ? oldW / size.width : 1.f;
 
-    // кольцо Featured / Epic и прочие детали значка остаются на месте и того же размера
+    // кольцо Featured / Epic: по центру лица и чуть больше самого лица
+    // (размер кольца считается от размера лица, а не от размера старого значка)
     if (auto kids = spr->getChildren()) {
         for (auto kid : CCArrayExt<CCNode*>(kids)) {
-            auto p = kid->getPosition();
-            kid->setPosition({p.x / s, p.y / s});
-            kid->setScale(kid->getScale() / s);
+            float kw = kid->getContentSize().width;
+            if (kw <= 0.f) continue;
+            kid->setPosition({size.width / 2.f, size.height / 2.f});
+            kid->setScale(size.width * 1.15f / kw);
         }
     }
 
