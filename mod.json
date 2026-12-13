@@ -6,11 +6,11 @@
         "mac": "2.2091",
         "ios": "2.2091"
     },
-    "id": "yourname.demonfaces",
+    "id": "bagamol.demonfaces",
     "name": "Fan Demon Faces",
     "version": "v1.0.0",
-    "developer": "YourName",
-    "description": "Заменяет лица демонов на фанатские для выбранных уровней.",
+    "developer": "bagamol",
+    "description": "Replaces demon difficulty faces with scary fan-made faces. Pick a face for any level right in the game.",
     "resources": {
         "sprites": [
             "resources/faces/*.png"
@@ -25,5 +25,10 @@
             "min": 0.8,
             "max": 3.0
         }
-    }
+    },
+    "repository": "https://github.com/bagamol192017/Moredemons",
+    "tags": [
+        "customization",
+        "interface"
+    ]
 }
