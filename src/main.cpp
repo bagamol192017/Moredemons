@@ -74,8 +74,9 @@ static void saveMapping() {
     Mod::get()->setSavedValue<std::string>("mapping", raw);
 }
 
+// имя спрайта внутри мода: "<id мода>/<файл>"
 static std::string facePath(char const* file) {
-    return (Mod::get()->getResourcesDir() / "faces" / file).string();
+    return std::string(Mod::get()->getID()) + "/" + file;
 }
 
 // ---------------------------------------------------------------
