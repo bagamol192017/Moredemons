@@ -15,5 +15,15 @@
         "sprites": [
             "resources/faces/*.png"
         ]
+    },
+    "settings": {
+        "face-scale": {
+            "type": "float",
+            "name": "Face size",
+            "description": "Размер лиц демонов (1.0 = как обычный значок). Перезайди в уровень, чтобы увидеть.",
+            "default": 1.5,
+            "min": 0.8,
+            "max": 3.0
+        }
     }
 }

@@ -97,15 +97,34 @@ static void applyFace(GJGameLevel* level, CCNode* root) {
         log::warn("Нет текстуры лица: {}", it->second);
         return;
     }
-    float oldW = spr->getContentSize().width;   // подгоняем под размер оригинала
-    spr->setTexture(tex);
     auto size = tex->getContentSize();
+
+    // уже подменяли это лицо раньше -> просто меняем картинку, размер не трогаем
+    if (spr->getUserObject("face-applied"_spr)) {
+        spr->setTexture(tex);
+        spr->setTextureRect({0, 0, size.width, size.height});
+        return;
+    }
+
+    float oldW = spr->getContentSize().width;   // размер оригинального значка
+    spr->setTexture(tex);
     spr->setTextureRect({0, 0, size.width, size.height});
-    if (size.width > 0.f) spr->setScale(spr->getScale() * oldW / size.width);
+    float s = size.width > 0.f ? oldW / size.width : 1.f;
+
+    // кольцо Featured / Epic и прочие детали значка остаются на месте и того же размера
+    if (auto kids = spr->getChildren()) {
+        for (auto kid : CCArrayExt<CCNode*>(kids)) {
+            auto p = kid->getPosition();
+            kid->setPosition({p.x / s, p.y / s});
+            kid->setScale(kid->getScale() / s);
+        }
+    }
+
+    float k = static_cast<float>(Mod::get()->getSettingValue<double>("face-scale"));
+    spr->setScale(spr->getScale() * s * k);
+    spr->setUserObject("face-applied"_spr, CCBool::create(true));
 }
 
-// ---------------------------------------------------------------
-//  Окно выбора лица для уровня
 // ---------------------------------------------------------------
 class FacePopup : public Popup {
 protected:
